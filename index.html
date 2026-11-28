@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karya Manipulasi Foto | Ahmad Baihaqi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ECEFF4; --ink:#14213D; --muted:#4A5675; --line:#C9D1E2;
+    --accent:#5B3FF0; --card:#FFFFFF;
+    --head:"Bricolage Grotesque", Georgia, sans-serif;
+    --body:"Source Sans 3", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:18px}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+  /* Navigasi */
+  header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+  .bar{max-width:1080px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-family:var(--head);font-weight:800;font-size:1.25rem;text-decoration:none}
+  nav{display:flex;gap:6px}
+  nav a{text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:600}
+  nav a:hover{background:var(--line)}
+  nav a.aktif{background:var(--ink);color:#fff}
+
+  main{max-width:1080px;margin:auto;padding:48px 24px 72px}
+  .halaman{display:none}
+  .halaman.tampil{display:block}
+
+  h1,h2{font-family:var(--head);line-height:1.05;letter-spacing:-0.02em}
+  h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800}
+  h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:12px}
+  p.lead{max-width:56ch;color:var(--muted);margin:20px 0 28px}
+
+  .tombol{display:inline-block;background:var(--accent);color:#fff;padding:12px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+  .tombol:hover{background:var(--ink)}
+  .tombol.garis{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+  .tombol.garis:hover{background:var(--ink);color:#fff}
+
+  /* Beranda */
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .tumpuk{position:relative;aspect-ratio:1/1.05}
+  .tumpuk figure{position:absolute;width:62%;aspect-ratio:4/5;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(20,33,61,.22)}
+  .tumpuk figure:nth-child(1){left:0;top:0}
+  .tumpuk figure:nth-child(2){right:0;bottom:0}
+
+  /* Foto + cadangan bila file belum ada */
+  figure.foto{background:linear-gradient(135deg,#5B3FF0,#14213D);position:relative}
+  figure.foto img{width:100%;height:100%;object-fit:cover;display:block;position:relative}
+  figure.foto::after{content:attr(data-nama);position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--head);font-weight:600;text-align:center;padding:12px}
+
+  /* Galeri */
+  .galeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:32px}
+  .karya figure{aspect-ratio:4/5;border-radius:6px;overflow:hidden}
+  .karya h3{font-family:var(--head);font-size:1.4rem;margin:16px 0 4px}
+  .karya p{color:var(--muted)}
+  .karya .alat{font-size:.95rem;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+
+  /* Kontak */
+  .kontak{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;margin-top:24px}
+  .info p{margin-bottom:14px}
+  .info strong{display:block}
+  form{background:var(--card);padding:28px;border-radius:8px;border:1px solid var(--line)}
+  label{display:block;font-weight:600;margin:0 0 6px}
+  input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:6px;margin-bottom:18px;background:#fff;color:var(--ink)}
+  textarea{min-height:130px;resize:vertical}
+
+  footer{border-top:1px solid var(--line);text-align:center;padding:24px;color:var(--muted);font-size:.95rem}
+
+  @media (max-width:760px){
+    .hero,.kontak{grid-template-columns:1fr}
+    .tombol.garis{margin:10px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#beranda">Ahmad Baihaqi</a>
+    <nav aria-label="Menu utama">
+      <a href="#beranda" data-hal="beranda">Beranda</a>
+      <a href="#galeri" data-hal="galeri">Galeri</a>
+      <a href="#kontak" data-hal="kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- BERANDA -->
+  <section id="beranda" class="halaman">
+    <div class="hero">
+      <div>
+        <h1>Foto biasa, jadi dunia lain.</h1>
+        <p class="lead">Saya menggabungkan beberapa foto menjadi satu gambar baru yang tidak mungkin ada di dunia nyata. Semua karya di sini saya edit sendiri.</p>
+        <a class="tombol" href="#galeri">Lihat galeri</a>
+        <a class="tombol garis" href="#kontak">Hubungi saya</a>
+      </div>
+      <div class="tumpuk">
+        <figure class="foto" data-nama="Karya 1"><img src="foto.jpg" alt="Karya manipulasi foto pertama" onerror="this.remove()"></figure>
+        <figure class="foto" data-nama="Karya 2"><img src="foto2.jpg" alt="Karya manipulasi foto kedua" onerror="this.remove()"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" class="halaman">
+    <h2>Galeri</h2>
+    <p class="lead">Dua karya manipulasi foto buatan saya sendiri.</p>
+    <div class="galeri">
+      <article class="karya">
+        <figure class="foto" data-nama="Ganti dengan foto1.jpg"><img src="foto.jpg" alt="Judul karya pertama" onerror="this.remove()"></figure>
+        <h3>Judul Karya 1</h3>
+        <p>Tulis cerita singkat: ide, foto apa saja yang digabung, dan pesan yang ingin disampaikan.</p>
+        <p class="alat">Dibuat dengan: Photoshop / Photopea / Canva</p>
+      </article>
+      <article class="karya">
+        <figure class="foto" data-nama="Ganti dengan foto2.jpg"><img src="foto2.jpg" alt="Judul karya kedua" onerror="this.remove()"></figure>
+        <h3>Judul Karya 2</h3>
+        <p>Tulis cerita singkat: ide, foto apa saja yang digabung, dan pesan yang ingin disampaikan.</p>
+        <p class="alat">Dibuat dengan: Photoshop / Photopea / Canva</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="halaman">
+    <h2>Kontak</h2>
+    <p class="lead">Ingin bertanya, bekerja sama, atau memesan editan foto? Kirim pesan.</p>
+    <div class="kontak">
+      <div class="info">
+        <p><strong>Email</strong>baaaiiii31@gmail.com</p>
+        <p><strong>WhatsApp</strong>081122223345</p>
+        <p><strong>Instagram</strong>@ahmadbaihaqi_31</p>
+      </div>
+      <form action="mailto:emailkamu@contoh.com" method="post" enctype="text/plain">
+        <label for="nama">Nama</label>
+        <input id="nama" name="nama" type="text" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" required></textarea>
+        <button class="tombol" type="submit">Kirim pesan</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>&copy; 2026 Nama Kamu. Semua karya adalah hasil editan sendiri.</footer>
+
+<script>
+  // Tampilkan halaman sesuai alamat (#beranda, #galeri, #kontak)
+  function tampil(){
+    var h = location.hash.replace('#','');
+    if(['beranda','galeri','kontak'].indexOf(h) === -1) h = 'beranda';
+    document.querySelectorAll('.halaman').forEach(function(s){
+      s.classList.toggle('tampil', s.id === h);
+    });
+    document.querySelectorAll('nav a').forEach(function(a){
+      a.classList.toggle('aktif', a.dataset.hal === h);
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', tampil);
+  tampil();
+</script>
+</body>
+</html>
